@@ -2,6 +2,9 @@ name: Import complete project source
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'millionaire-challenge-complete-source*.zip'
 
 permissions:
   contents: write
@@ -17,8 +20,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="millionaire-challenge-complete-source.zip"
-          test -f "$ARCHIVE" || { echo "Upload $ARCHIVE to the repository root first."; exit 1; }
+          ARCHIVE="$(find . -maxdepth 1 -type f -name 'millionaire-challenge-complete-source*.zip' -print -quit)"
+          test -n "$ARCHIVE" || { echo "No project ZIP found in repository root."; exit 1; }
           mkdir -p /tmp/project-import
           unzip -q -o "$ARCHIVE" -d /tmp/project-import
           SOURCE="/tmp/project-import/millionaire-challenge-editable"
