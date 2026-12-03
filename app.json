@@ -14,16 +14,21 @@
       }
     },
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#070D25"
-    },
     "description": "A bilingual Arabic and English quiz challenge with classic and endless modes.",
     "extra": {
       "eas": {
         "projectId": "088b6061-d8e0-4c81-b6da-5f590af8c2bd"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "backgroundColor": "#070D25",
+          "imageWidth": 200
+        }
+      ]
+    ]
   }
 }
