@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Millionaire Challenge",
+    "slug": "millionaire-challenge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.mahmoodalsffar.millionairechallenge",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#070D25"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070D25"
+    },
+    "description": "A bilingual Arabic and English quiz challenge with classic and endless modes."
+  }
+}
