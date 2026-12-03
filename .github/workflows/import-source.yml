@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'millionaire-challenge-complete-source*.zip'
+      - '.github/workflows/import-source.yml'
 
 permissions:
   contents: write
