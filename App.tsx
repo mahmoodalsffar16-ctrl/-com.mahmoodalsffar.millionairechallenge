@@ -78,20 +78,14 @@ export default function App() {
 
   useEffect(() => {
     if (screen !== 'game' || locked) return;
-    setTimeLeft(20);
-    const timer = setInterval(() => {
-      setTimeLeft(value => {
-        if (value <= 1) {
-          clearInterval(timer);
-          setTimedOut(true);
-          setLocked(true);
-          return 0;
-        }
-        return value - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [screen, index, locked]);
+    if (timeLeft <= 0) {
+      setTimedOut(true);
+      setLocked(true);
+      return;
+    }
+    const timer = setTimeout(() => setTimeLeft(value => value - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [screen, index, locked, timeLeft]);
 
   useEffect(() => {
     AsyncStorage.getItem('millionaire-stats-v1').then(raw => {
