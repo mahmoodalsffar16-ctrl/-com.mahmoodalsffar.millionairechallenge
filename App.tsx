@@ -87,6 +87,14 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [screen, index, locked, timeLeft]);
 
+  // Briefly show the correct-answer feedback, then move straight to the next question.
+  useEffect(() => {
+    if (screen !== 'game' || !locked || timedOut || selected === null || !question) return;
+    if (selected !== question.answerIndex) return;
+    const advance = setTimeout(() => continueGame(), 1100);
+    return () => clearTimeout(advance);
+  }, [screen, locked, timedOut, selected, index]);
+
   useEffect(() => {
     AsyncStorage.getItem('millionaire-stats-v1').then(raw => {
       if (raw) {
