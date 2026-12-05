@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useAudioPlayer } from 'expo-audio';
 import { SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { QUESTIONS } from './src/data/questions';
 import { createAudiencePoll, createClassicRun, getSafePrize, nextEndlessQuestion, nextQuestionAtDifficulty, PRIZE_LADDER } from './src/engine/game';
@@ -11,6 +12,7 @@ const PANEL = '#111C42';
 const BLUE = '#233A78';
 
 export default function App() {
+  const countdownPlayer = useAudioPlayer('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
   const [language, setLanguage] = useState<Language>('ar');
   const [screen, setScreen] = useState<'home' | 'mode' | 'game' | 'result'>('home');
   const [mode, setMode] = useState<GameMode>('classic');
@@ -86,6 +88,13 @@ export default function App() {
     const timer = setTimeout(() => setTimeLeft(value => value - 1), 1000);
     return () => clearTimeout(timer);
   }, [screen, index, locked, timeLeft]);
+
+  // Play a short, soft tick during the final five seconds only.
+  useEffect(() => {
+    if (screen !== 'game' || locked || timeLeft < 1 || timeLeft > 5) return;
+    countdownPlayer.volume = timeLeft === 1 ? 0.55 : 0.32;
+    countdownPlayer.seekTo(0).then(() => countdownPlayer.play()).catch(() => undefined);
+  }, [screen, locked, timeLeft, countdownPlayer]);
 
   // Briefly show the correct-answer feedback, then move straight to the next question.
   useEffect(() => {
